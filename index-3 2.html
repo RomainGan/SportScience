@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SportScience">
+<meta name="theme-color" content="#0d1117">
+<title>SportScience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #1c2128;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #484f58;
+  --accent: #58a6ff;
+  --accent2: #1f6feb;
+  --green: #3fb950;
+  --green-bg: rgba(63,185,80,0.12);
+  --amber: #d29922;
+  --amber-bg: rgba(210,153,34,0.12);
+  --purple: #a371f7;
+  --purple-bg: rgba(163,113,247,0.12);
+  --coral: #f78166;
+  --coral-bg: rgba(247,129,102,0.12);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 12px) 16px 12px;
+}
+.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.app-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); letter-spacing: -0.3px; }
+.app-title span { color: var(--accent); }
+.header-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text2); font-size: 15px;
+  transition: all 0.15s;
+}
+.icon-btn:active { transform: scale(0.92); background: var(--bg3); }
+.icon-btn.active { background: var(--accent2); border-color: var(--accent); color: #fff; }
+
+/* Search */
+.search-wrap { position: relative; margin-bottom: 10px; }
+.search-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px 9px 36px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent2); }
+.search-input::placeholder { color: var(--text3); }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 15px; pointer-events: none; }
+
+/* Topics chips */
+.topics-scroll {
+  display: flex; gap: 6px;
+  overflow-x: auto; padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.topics-scroll::-webkit-scrollbar { display: none; }
+.topic-chip {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: var(--bg2);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.topic-chip:active { transform: scale(0.95); }
+.topic-chip.active { background: var(--accent2); border-color: var(--accent); color: #fff; }
+
+/* ── FILTERS BAR ── */
+.filters-bar {
+  display: flex; gap: 6px; align-items: center;
+  padding: 10px 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters-bar::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 5px;
+}
+.filter-btn.on { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.filter-btn:active { transform: scale(0.95); }
+.filter-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.results-count { margin-left: auto; font-size: 11px; color: var(--text3); flex-shrink: 0; }
+
+/* ── ARTICLES FEED ── */
+.feed { padding: 8px 16px 100px; display: flex; flex-direction: column; gap: 10px; }
+
+.article-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  animation: fadeIn 0.3s ease both;
+}
+.article-card:active { transform: scale(0.985); }
+.article-card:hover { border-color: var(--border2); }
+.article-card.favorited { border-color: var(--amber); }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
+.card-badges { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+.badge {
+  font-size: 10px; font-weight: 500;
+  padding: 2px 8px; border-radius: 20px;
+  white-space: nowrap;
+}
+.badge-meta { background: var(--green-bg); color: var(--green); }
+.badge-rct  { background: rgba(88,166,255,0.12); color: var(--accent); }
+.badge-rev  { background: var(--amber-bg); color: var(--amber); }
+.badge-obs  { background: var(--purple-bg); color: var(--purple); }
+.badge-src  { background: transparent; color: var(--text3); border: 1px solid var(--border); }
+
+.card-fav-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 16px; padding: 0;
+  transition: color 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+.card-fav-btn:active { transform: scale(1.3); }
+.card-fav-btn.on { color: var(--amber); }
+
+.card-title {
+  font-size: 13px; font-weight: 500; line-height: 1.45;
+  color: var(--text); margin-bottom: 7px;
+}
+.card-title-fr {
+  font-size: 13px; font-weight: 500; line-height: 1.45;
+  color: var(--text); margin-bottom: 7px;
+  display: none;
+}
+.card-abstract {
+  font-size: 12px; color: var(--text2); line-height: 1.6;
+  margin-bottom: 9px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-abstract-fr {
+  font-size: 12px; color: var(--text2); line-height: 1.6;
+  margin-bottom: 9px; display: none;
+}
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-meta { font-size: 11px; color: var(--text3); flex: 1; }
+.card-actions { display: flex; gap: 5px; }
+
+.action-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11px; font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: var(--bg3);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.action-btn:active { transform: scale(0.94); }
+.action-btn.translate-btn { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+.action-btn.translate-btn.loading { opacity: 0.6; pointer-events: none; }
+.action-btn.open-btn { color: var(--accent); border-color: var(--accent2); background: rgba(88,166,255,0.08); }
+
+/* Evidence bar */
+.evidence-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.evidence-label { font-size: 10px; color: var(--text3); }
+.evidence-blocks { display: flex; gap: 2px; }
+.ev-block { width: 14px; height: 6px; border-radius: 2px; background: var(--border2); }
+.ev-block.on { background: var(--green); }
+.evidence-text { font-size: 10px; font-weight: 500; color: var(--green); }
+
+/* ── LOADING / EMPTY ── */
+.loading-wrap { padding: 40px 16px; text-align: center; color: var(--text3); font-size: 13px; }
+.spinner {
+  width: 28px; height: 28px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state { padding: 60px 16px; text-align: center; }
+.empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.5; }
+.empty-title { font-size: 15px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
+.empty-sub { font-size: 13px; color: var(--text3); }
+
+/* ── BOTTOM TAB BAR ── */
+.tab-bar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(13,17,23,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding-bottom: var(--safe-bottom);
+  z-index: 100;
+}
+.tab {
+  flex: 1; padding: 10px 4px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; color: var(--text3);
+  transition: color 0.15s;
+}
+.tab.active { color: var(--accent); }
+.tab-icon { font-size: 18px; line-height: 1; }
+.tab-label { font-size: 9px; font-weight: 500; letter-spacing: 0.02em; }
+
+/* ── MODAL / PANEL ── */
+.overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.overlay.open { display: block; }
+
+.panel {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: var(--bg2);
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--border2);
+  z-index: 201;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding-bottom: calc(var(--safe-bottom) + 20px);
+  display: none;
+  animation: slideUp 0.28s cubic-bezier(0.34,1.1,0.64,1) both;
+}
+.panel.open { display: block; }
+@keyframes slideUp { from { transform: translateX(-50%) translateY(40px); opacity:0; } to { transform: translateX(-50%) translateY(0); opacity:1; } }
+
+.panel-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--border2); margin: 10px auto 16px; }
+.panel-header { padding: 0 16px 12px; border-bottom: 1px solid var(--border); }
+.panel-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--text); line-height: 1.3; }
+.panel-sub { font-size: 11px; color: var(--text3); margin-top: 5px; }
+.panel-body { padding: 14px 16px; }
+
+.panel-badges { display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0 12px; }
+
+.section-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+  color: var(--text3); text-transform: uppercase;
+  margin-bottom: 8px; margin-top: 14px;
+}
+.section-label:first-child { margin-top: 0; }
+
+.abstract-block {
+  font-size: 13px; color: var(--text2); line-height: 1.7;
+  background: var(--bg3); border-radius: var(--radius);
+  padding: 12px; border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.key-points { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.key-point {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-size: 12px; color: var(--text); line-height: 1.5;
+}
+.kp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-top: 4px; flex-shrink: 0; }
+
+.panel-lang-toggle {
+  display: flex; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; margin-bottom: 12px; width: fit-content;
+}
+.lang-btn {
+  padding: 6px 14px; font-size: 12px; font-weight: 500;
+  color: var(--text2); cursor: pointer; transition: all 0.15s; border: none; background: none;
+}
+.lang-btn.active { background: var(--accent2); color: #fff; }
+
+.panel-actions { display: flex; gap: 8px; margin-top: 16px; }
+.panel-action-btn {
+  flex: 1; padding: 11px; border-radius: var(--radius);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg3); color: var(--text2);
+  transition: all 0.15s; text-align: center;
+}
+.panel-action-btn:active { transform: scale(0.97); }
+.panel-action-btn.primary {
+  background: var(--accent2); border-color: var(--accent); color: #fff;
+}
+
+/* ── FAVORIS TAB ── */
+.fav-header { padding: 20px 16px 8px; }
+.fav-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
+.fav-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+/* ── ALERTES TAB ── */
+.alerts-wrap { padding: 20px 16px; }
+.alert-title { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 6px; }
+.alert-sub { font-size: 13px; color: var(--text3); margin-bottom: 20px; line-height: 1.6; }
+.alert-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.alert-name { font-size: 13px; font-weight: 500; }
+.alert-freq { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.alert-toggle {
+  width: 40px; height: 22px; border-radius: 11px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  cursor: pointer; position: relative; transition: background 0.2s;
+  flex-shrink: 0;
+}
+.alert-toggle.on { background: var(--accent2); border-color: var(--accent); }
+.alert-toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  transition: transform 0.2s;
+}
+.alert-toggle.on::after { transform: translateX(18px); }
+
+/* ── REGLAGES TAB ── */
+.settings-wrap { padding: 20px 16px; }
+.settings-title { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 20px; }
+.setting-group { margin-bottom: 20px; }
+.setting-group-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-weight: 500; }
+.setting-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+.setting-label { font-size: 13px; font-weight: 500; }
+.setting-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.setting-select {
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text); border-radius: 6px; padding: 4px 8px;
+  font-size: 12px; font-family: 'DM Sans', sans-serif; outline: none;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text); font-size: 13px; font-weight: 500;
+  padding: 10px 18px; border-radius: 20px; z-index: 300;
+  opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── INSTALL BANNER ── */
+.install-banner {
+  margin: 10px 16px 0;
+  background: var(--accent2);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.install-banner.hidden { display: none; }
+.install-text { flex: 1; font-size: 12px; color: #fff; line-height: 1.4; }
+.install-close { color: rgba(255,255,255,0.7); font-size: 16px; cursor: pointer; padding: 4px; }
+
+/* ── EXPIRY SETTINGS ── */
+.expiry-info { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.action-btn.oa-btn { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="app-title">Sport<span>Science</span></div>
+    <div class="header-actions">
+      <div class="icon-btn" id="refresh-btn" title="Actualiser" onclick="loadArticles()">↻</div>
+      <div class="icon-btn" id="filter-meta-btn" title="Méta-analyses uniquement" onclick="toggleMetaOnly()">★</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="search" placeholder="Rechercher un sujet..." id="search-input" oninput="onSearch(this.value)">
+  </div>
+  <div class="topics-scroll" id="topics-bar"></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar" id="filters-bar">
+  <div class="filter-btn on" id="btn-meta" onclick="toggleFilter('meta')"><span class="filter-dot"></span>Méta-analyses</div>
+  <div class="filter-btn" id="btn-rct" onclick="toggleFilter('rct')">Essais cliniques</div>
+  <div class="filter-btn" id="btn-rev" onclick="toggleFilter('rev')">Revues systématiques</div>
+  <div class="filter-btn" id="btn-2024" onclick="toggleFilter('2024')">2024–2025</div>
+  <span class="results-count" id="results-count"></span>
+</div>
+
+<!-- FEED -->
+<div id="tab-feed">
+  <div id="feed-wrap" class="feed"></div>
+</div>
+
+<!-- FAVORIS TAB -->
+<div id="tab-favs" style="display:none;">
+  <div class="fav-header">
+    <div class="fav-title">Favoris</div>
+    <div class="fav-sub" id="fav-sub">Vos articles sauvegardés</div>
+  </div>
+  <div id="fav-feed" class="feed" style="padding-top:0;"></div>
+</div>
+
+<!-- ALERTES TAB -->
+<div id="tab-alerts" style="display:none;">
+  <div class="alerts-wrap">
+    <div class="alert-title">Alertes</div>
+    <div class="alert-sub">Activez les sujets pour être notifié des nouveaux articles à chaque ouverture de l'application.</div>
+    <div id="alerts-list"></div>
+  </div>
+</div>
+
+<!-- RÉGLAGES TAB -->
+<div id="tab-settings" style="display:none;">
+  <div class="settings-wrap">
+    <div class="settings-title">Réglages</div>
+    <div class="setting-group">
+      <div class="setting-group-label">Données & stockage</div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Expiration des favoris</div>
+          <div class="setting-sub">Les favoris plus anciens seront supprimés</div>
+        </div>
+        <select class="setting-select" id="expiry-select" onchange="saveExpiry(this.value)">
+          <option value="30">30 jours</option>
+          <option value="60" selected>60 jours</option>
+          <option value="90">90 jours</option>
+          <option value="0">Jamais</option>
+        </select>
+      </div>
+      <div class="setting-item" style="cursor:pointer;" onclick="clearOldFavs(true)">
+        <div>
+          <div class="setting-label">Nettoyer les favoris expirés</div>
+          <div class="setting-sub" id="fav-count-label">Calculer...</div>
+        </div>
+        <span style="color:var(--coral);font-size:13px;">Nettoyer</span>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-group-label">Affichage</div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Résultats par chargement</div>
+          <div class="setting-sub">Articles affichés à la fois</div>
+        </div>
+        <select class="setting-select" id="perpage-select" onchange="savePerPage(this.value)">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-group-label">À propos</div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">SportScience v1.0</div>
+          <div class="setting-sub">Sources : PubMed · Semantic Scholar · CrossRef</div>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Traduction</div>
+          <div class="setting-sub">MyMemory API — gratuit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab active" id="tab-btn-feed" onclick="switchTab('feed')">
+    <div class="tab-icon">◉</div>
+    <div class="tab-label">Articles</div>
+  </div>
+  <div class="tab" id="tab-btn-favs" onclick="switchTab('favs')">
+    <div class="tab-icon">♡</div>
+    <div class="tab-label">Favoris</div>
+  </div>
+  <div class="tab" id="tab-btn-alerts" onclick="switchTab('alerts')">
+    <div class="tab-icon">◎</div>
+    <div class="tab-label">Alertes</div>
+  </div>
+  <div class="tab" id="tab-btn-settings" onclick="switchTab('settings')">
+    <div class="tab-icon">⚙</div>
+    <div class="tab-label">Réglages</div>
+  </div>
+</div>
+
+<!-- ARTICLE DETAIL PANEL -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+<div class="panel" id="article-panel">
+  <div class="panel-handle"></div>
+  <div class="panel-header">
+    <div id="panel-title" class="panel-title"></div>
+    <div id="panel-sub" class="panel-sub"></div>
+  </div>
+  <div class="panel-body">
+    <div class="panel-badges" id="panel-badges"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div class="panel-lang-toggle">
+        <button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="lang-fr" onclick="setLang('fr')">FR</button>
+      </div>
+      <div id="panel-evidence" class="evidence-row"></div>
+    </div>
+
+    <div class="section-label">Résumé</div>
+    <div class="abstract-block" id="panel-abstract"></div>
+
+    <div class="section-label" id="kp-label" style="display:none;">Points clés</div>
+    <div class="key-points" id="panel-keypoints"></div>
+
+    <div class="panel-actions">
+      <div class="panel-action-btn" id="panel-fav-btn" onclick="toggleFavPanel()">♡ Favori</div>
+      <div class="panel-action-btn" id="panel-share-btn" onclick="shareArticle()">↗ Partager</div>
+      <div class="panel-action-btn primary" id="panel-open-btn" onclick="openArticle()">Ouvrir →</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIGURATION ──
+const TOPICS = [
+  { id:'all',      label:'Tous',             query:'sports performance physical training' },
+  { id:'physique', label:'Prépa physique',   query:'strength conditioning physical preparation athletes' },
+  { id:'nutrition',label:'Nutrition',        query:'sports nutrition athlete diet performance' },
+  { id:'blessures',label:'Blessures',        query:'sports injury prevention' },
+  { id:'reathl',   label:'Réathlétisation',  query:'return to sport rehabilitation athletic' },
+  { id:'recup',    label:'Récupération',     query:'athletic recovery sleep regeneration' },
+  { id:'charge',   label:'Suivi de charge',  query:'training load monitoring HRV RPE athlete' },
+  { id:'biomeca',  label:'Biomécanique',     query:'sports biomechanics movement analysis performance' },
+  { id:'psycho',   label:'Psychologie sport',query:'sport psychology mental performance athlete' },
+  { id:'femme',    label:'Performance féminine', query:'female athlete performance physiology' },
+];
+
+const PUBMED_API   = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+const TRANSLATE_API= 'https://api.mymemory.translated.net/get';
+
+let state = {
+  articles: [],
+  filtered: [],
+  currentTopic: 'all',
+  filters: { meta: true, rct: false, rev: false, year2024: false },
+  metaOnly: false,
+  searchQuery: '',
+  currentArticle: null,
+  panelLang: 'en',
+  favorites: {},
+  alertsEnabled: {},
+  expiryDays: 60,
+  perPage: 20,
+  loading: false,
+};
+
+// ── INIT ──
+function init() {
+  loadSettings();
+  buildTopics();
+  buildAlerts();
+  loadArticles();
+  clearOldFavs(false);
+  updateFavCount();
+}
+
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('ss_settings') || '{}');
+    state.expiryDays = s.expiryDays ?? 60;
+    state.favorites  = JSON.parse(localStorage.getItem('ss_favorites') || '{}');
+    state.alertsEnabled = JSON.parse(localStorage.getItem('ss_alerts') || '{}');
+    state.perPage    = s.perPage ?? 20;
+    document.getElementById('expiry-select').value = state.expiryDays;
+    document.getElementById('perpage-select').value = state.perPage;
+  } catch(e) {}
+}
+
+function saveSettings() {
+  localStorage.setItem('ss_settings', JSON.stringify({ expiryDays: state.expiryDays, perPage: state.perPage }));
+}
+
+function saveExpiry(v) { state.expiryDays = parseInt(v); saveSettings(); showToast('Expiration mise à jour'); }
+function savePerPage(v) { state.perPage = parseInt(v); saveSettings(); showToast('Réglage sauvegardé'); }
+
+// ── TOPICS ──
+function buildTopics() {
+  const bar = document.getElementById('topics-bar');
+  bar.innerHTML = TOPICS.map(t =>
+    `<div class="topic-chip ${t.id==='all'?'active':''}" id="chip-${t.id}" onclick="selectTopic('${t.id}')">${t.label}</div>`
+  ).join('');
+}
+
+function selectTopic(id) {
+  state.currentTopic = id;
+  document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+  document.getElementById('chip-'+id).classList.add('active');
+  loadArticles();
+}
+
+// ── FILTERS ──
+function toggleFilter(f) {
+  if (f === '2024') {
+    state.filters.year2024 = !state.filters.year2024;
+    document.getElementById('btn-2024').classList.toggle('on', state.filters.year2024);
+  } else {
+    state.filters[f] = !state.filters[f];
+    document.getElementById('btn-'+f).classList.toggle('on', state.filters[f]);
+  }
+  applyFilters();
+}
+
+function toggleMetaOnly() {
+  state.metaOnly = !state.metaOnly;
+  document.getElementById('filter-meta-btn').classList.toggle('active', state.metaOnly);
+  applyFilters();
+}
+
+function onSearch(v) {
+  state.searchQuery = v.toLowerCase().trim();
+  applyFilters();
+}
+
+// ── LOAD ARTICLES (PubMed) ──
+async function loadArticles() {
+  if (state.loading) return;
+  state.loading = true;
+  showLoading();
+
+  const topic = TOPICS.find(t => t.id === state.currentTopic) || TOPICS[0];
+  let query = topic.query;
+
+  // Add study type filter to query
+  const typeTerms = [];
+  if (state.filters.meta) typeTerms.push('meta-analysis[pt]');
+  if (state.filters.rct)  typeTerms.push('randomized controlled trial[pt]');
+  if (state.filters.rev)  typeTerms.push('systematic review[pt]');
+  const typeFilter = typeTerms.length ? `(${typeTerms.join(' OR ')})` : '';
+
+  const yearFilter = state.filters.year2024 ? '2024:2025[dp]' : '2020:2025[dp]';
+  const fullQuery = [query, typeFilter, yearFilter].filter(Boolean).join(' AND ');
+
+  try {
+    // Step 1: search IDs
+    const searchUrl = `${PUBMED_API}esearch.fcgi?db=pubmed&term=${encodeURIComponent(fullQuery)}&retmax=${state.perPage}&sort=relevance&retmode=json`;
+    const searchRes = await fetch(searchUrl);
+    const searchData = await searchRes.json();
+    const ids = searchData.esearchresult?.idlist || [];
+
+    if (ids.length === 0) { showEmpty(); state.loading=false; return; }
+
+    // Step 2: fetch summaries
+    const summaryUrl = `${PUBMED_API}esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
+    const summaryRes = await fetch(summaryUrl);
+    const summaryData = await summaryRes.json();
+    const result = summaryData.result || {};
+
+    // Step 3: fetch abstracts
+    const fetchUrl = `${PUBMED_API}efetch.fcgi?db=pubmed&id=${ids.join(',')}&rettype=abstract&retmode=xml`;
+    const fetchRes = await fetch(fetchUrl);
+    const xmlText  = await fetchRes.text();
+    const abstracts = parseAbstracts(xmlText);
+
+    state.articles = ids.map(id => {
+      const s = result[id] || {};
+      const pubtype = (s.pubtype || []).map(p => p.toLowerCase());
+      let studyType = 'obs';
+      if (pubtype.some(p => p.includes('meta-analysis'))) studyType = 'meta';
+      else if (pubtype.some(p => p.includes('randomized'))) studyType = 'rct';
+      else if (pubtype.some(p => p.includes('systematic'))) studyType = 'rev';
+
+      const year    = (s.pubdate || '').slice(0,4);
+      const pmcid   = (s.articleids||[]).find(x=>x.idtype==='pmc')?.value || null;
+      const doi     = (s.articleids||[]).find(x=>x.idtype==='doi')?.value || null;
+      const freeUrl = pmcid ? `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/` : null;
+      return {
+        id, pmid: id,
+        title:    s.title    || 'Sans titre',
+        authors:  (s.authors || []).map(a=>a.name).slice(0,3).join(', '),
+        journal:  s.fulljournalname || s.source || '',
+        year, studyType,
+        abstract: abstracts[id] || '',
+        url:      `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+        pmcid, doi, freeUrl,
+        isOA: !!pmcid,
+        titleFr: null, abstractFr: null,
+        evidenceLevel: studyType==='meta'?5 : studyType==='rct'?4 : studyType==='rev'?4 : 3,
+      };
+    }).filter(a => a.abstract);
+
+    applyFilters();
+    // Open access lookup in background
+    autoFindOpenAccess();
+    // Auto-translate in background
+    autoTranslateAll();
+  } catch(err) {
+    showError();
+    console.error(err);
+  }
+  state.loading = false;
+}
+
+function parseAbstracts(xml) {
+  const map = {};
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(xml, 'text/xml');
+    doc.querySelectorAll('PubmedArticle').forEach(art => {
+      const pmid = art.querySelector('PMID')?.textContent;
+      const abs  = art.querySelector('AbstractText')?.textContent;
+      if (pmid && abs) map[pmid] = abs;
+    });
+  } catch(e){}
+  return map;
+}
+
+// ── FILTERS ──
+function applyFilters() {
+  let arr = [...state.articles];
+  if (state.metaOnly) arr = arr.filter(a => a.studyType === 'meta');
+  if (state.searchQuery) {
+    arr = arr.filter(a =>
+      a.title.toLowerCase().includes(state.searchQuery) ||
+      a.abstract.toLowerCase().includes(state.searchQuery)
+    );
+  }
+  state.filtered = arr;
+  document.getElementById('results-count').textContent = `${arr.length} article${arr.length!==1?'s':''}`;
+  renderFeed(arr);
+}
+
+// ── RENDER FEED ──
+function renderFeed(articles) {
+  const wrap = document.getElementById('feed-wrap');
+  if (!articles.length) { showEmpty(); return; }
+  wrap.innerHTML = articles.map((a,i) => cardHTML(a,i)).join('');
+}
+
+function cardHTML(a, i) {
+  const fav = state.favorites[a.id];
+  const isFav = !!fav;
+  const evHTML = evidenceHTML(a.evidenceLevel, false);
+  const titleDisplay = a.titleFr || a.title;
+  const absDisplay   = a.abstractFr || (a.abstract ? a.abstract.slice(0,200)+'…' : '');
+
+  return `<div class="article-card ${isFav?'favorited':''}" id="card-${a.id}" style="animation-delay:${i*0.04}s">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge ${badgeClass(a.studyType)}">${studyLabel(a.studyType)}</span>
+        <span class="badge badge-src">PubMed</span>
+      </div>
+      <button class="card-fav-btn ${isFav?'on':''}" onclick="event.stopPropagation();toggleFav('${a.id}')" id="fav-btn-${a.id}">
+        ${isFav?'♥':'♡'}
+      </button>
+    </div>
+    ${evHTML}
+    <div class="card-title" onclick="openPanel('${a.id}')">${titleDisplay}</div>
+    <div class="card-abstract">${absDisplay}</div>
+    <div class="card-footer">
+      <div class="card-meta">${a.journal ? a.journal.slice(0,30) : ''} · ${a.year}</div>
+      <div class="card-actions">
+        <div class="action-btn open-btn ${a.isOA?'oa-btn':''}" onclick="event.stopPropagation();openBestUrl('${a.id}')">${a.isOA?'🔓 Accès libre':'Ouvrir →'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function evidenceHTML(level, large) {
+  const labels = ['','Faible','Faible','Modéré','Élevé','Très élevé'];
+  let blocks = '';
+  for(let i=1;i<=5;i++) blocks += `<div class="ev-block ${i<=level?'on':''}"></div>`;
+  return `<div class="evidence-row"><span class="evidence-label">Niveau de preuve</span><div class="evidence-blocks">${blocks}</div><span class="evidence-text">${labels[level]||''}</span></div>`;
+}
+
+function badgeClass(t) {
+  return {meta:'badge-meta',rct:'badge-rct',rev:'badge-rev',obs:'badge-obs'}[t]||'badge-obs';
+}
+function studyLabel(t) {
+  return {meta:'Méta-analyse',rct:'Essai clinique',rev:'Revue systématique',obs:'Étude'}[t]||'Étude';
+}
+
+// ── LOADING STATES ──
+function showLoading() {
+  document.getElementById('feed-wrap').innerHTML =
+    `<div class="loading-wrap"><div class="spinner"></div>Chargement des articles…</div>`;
+}
+function showEmpty() {
+  document.getElementById('feed-wrap').innerHTML =
+    `<div class="empty-state"><div class="empty-icon">◎</div><div class="empty-title">Aucun article trouvé</div><div class="empty-sub">Essayez un autre sujet ou ajustez les filtres</div></div>`;
+}
+function showError() {
+  document.getElementById('feed-wrap').innerHTML =
+    `<div class="empty-state"><div class="empty-icon">⚠</div><div class="empty-title">Erreur de chargement</div><div class="empty-sub">Vérifiez votre connexion et réessayez</div></div>`;
+}
+
+// ── OPEN ACCESS LOOKUP (Unpaywall) ──
+async function autoFindOpenAccess() {
+  // Articles sans lien gratuit connu et avec un DOI
+  const toCheck = state.articles.filter(a => !a.isOA && a.doi);
+  for (const article of toCheck) {
+    try {
+      const url = `https://api.unpaywall.org/v2/${encodeURIComponent(article.doi)}?email=sportscience@romaingran.github.io`;
+      const res  = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data.is_oa && data.best_oa_location) {
+        const loc = data.best_oa_location;
+        const link = loc.url_for_pdf || loc.url_for_landing_page || loc.url;
+        if (link) {
+          article.freeUrl = link;
+          article.isOA    = true;
+          // Mettre à jour le bouton dans la carte si visible
+          updateCardInFeed(article);
+        }
+      }
+      await sleep(200); // respecter le rate-limit Unpaywall
+    } catch(e) { /* silencieux */ }
+  }
+}
+
+// ── TRANSLATION CACHE ──
+// Persisté dans localStorage pour éviter de re-traduire les articles déjà vus
+function loadTransCache() {
+  try { return JSON.parse(localStorage.getItem('ss_transcache') || '{}'); } catch(e) { return {}; }
+}
+function saveTransCache(cache) {
+  // On garde max 200 entrées pour ne pas saturer le stockage
+  const keys = Object.keys(cache);
+  if (keys.length > 200) {
+    const oldest = keys.slice(0, keys.length - 200);
+    oldest.forEach(k => delete cache[k]);
+  }
+  try { localStorage.setItem('ss_transcache', JSON.stringify(cache)); } catch(e) {}
+}
+
+// ── AUTO-TRANSLATE ALL (après chargement) ──
+async function autoTranslateAll() {
+  const cache = loadTransCache();
+  const toTranslate = state.articles.filter(a => !cache[a.id] && a.abstract);
+  if (!toTranslate.length) {
+    // Tout est en cache : appliquer directement
+    state.articles.forEach(a => {
+      if (cache[a.id]) { a.titleFr = cache[a.id].titleFr; a.abstractFr = cache[a.id].abstractFr; }
+    });
+    applyFilters();
+    return;
+  }
+
+  // Appliquer d'abord ce qui est déjà en cache
+  state.articles.forEach(a => {
+    if (cache[a.id]) { a.titleFr = cache[a.id].titleFr; a.abstractFr = cache[a.id].abstractFr; }
+  });
+  applyFilters();
+
+  // Indicateur de progression
+  const countEl = document.getElementById('results-count');
+  let done = 0;
+  const total = toTranslate.length;
+
+  // Traduire article par article avec délai pour respecter le rate-limit MyMemory
+  for (const article of toTranslate) {
+    try {
+      const [titleFr, abstractFr] = await Promise.all([
+        translate(article.title),
+        translate(article.abstract.slice(0, 400)),
+      ]);
+      article.titleFr   = titleFr;
+      article.abstractFr= abstractFr;
+      // Sauvegarder en cache
+      cache[article.id] = { titleFr, abstractFr, savedAt: Date.now() };
+      saveTransCache(cache);
+      // Mettre à jour la carte dans le feed sans tout re-rendre
+      updateCardInFeed(article);
+      done++;
+      if (countEl) countEl.textContent = `Traduction ${done}/${total}…`;
+      // Pause 400ms entre chaque appel pour ne pas saturer l'API
+      await sleep(400);
+    } catch(e) {
+      // Quota dépassé ou erreur réseau : on arrête proprement
+      console.warn('Traduction arrêtée :', e.message);
+      break;
+    }
+  }
+  if (countEl) {
+    const n = state.filtered.length;
+    countEl.textContent = `${n} article${n!==1?'s':''}`;
+  }
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function updateCardInFeed(article) {
+  const card = document.getElementById('card-'+article.id);
+  if (!card) return;
+  const idx = state.filtered.findIndex(a => a.id === article.id);
+  card.outerHTML = cardHTML(article, idx);
+}
+
+async function translate(text) {
+  if (!text) return '';
+  const url = `${TRANSLATE_API}?q=${encodeURIComponent(text.slice(0, 400))}&langpair=en|fr`;
+  const res  = await fetch(url);
+  if (!res.ok) throw new Error('HTTP '+res.status);
+  const data = await res.json();
+  // MyMemory retourne un code quota quand la limite est atteinte
+  if (data.responseStatus === 403 || data.responseStatus === 429) {
+    throw new Error('Quota MyMemory atteint');
+  }
+  return data.responseData?.translatedText || text;
+}
+
+// ── ARTICLE PANEL ──
+function openPanel(id) {
+  const a = state.articles.find(x => x.id === id);
+  if (!a) return;
+  state.currentArticle = a;
+  state.panelLang = a.titleFr ? 'fr' : 'en';
+
+  document.getElementById('panel-title').textContent  = a.titleFr || a.title;
+  document.getElementById('panel-sub').textContent    = `${a.authors ? a.authors+' · ' : ''}${a.journal} · ${a.year}`;
+  document.getElementById('panel-abstract').textContent = a.abstractFr || a.abstract || 'Résumé non disponible.';
+  document.getElementById('panel-evidence').innerHTML = evidenceHTML(a.evidenceLevel, true);
+
+  // Badges
+  document.getElementById('panel-badges').innerHTML =
+    `<span class="badge ${badgeClass(a.studyType)}">${studyLabel(a.studyType)}</span>
+     <span class="badge badge-src">PubMed · ${a.year}</span>`;
+
+  // Lang toggle state
+  document.getElementById('lang-en').classList.toggle('active', state.panelLang==='en');
+  document.getElementById('lang-fr').classList.toggle('active', state.panelLang==='fr');
+  if (!a.titleFr) {
+    document.getElementById('lang-fr').style.opacity = '0.4';
+    document.getElementById('lang-fr').onclick = () => translatePanel();
+  } else {
+    document.getElementById('lang-fr').style.opacity = '1';
+    document.getElementById('lang-fr').onclick = () => setLang('fr');
+  }
+
+  // Key points (extract 3 sentences from abstract)
+  const kpWrap = document.getElementById('panel-keypoints');
+  const kpLabel= document.getElementById('kp-label');
+  const src = a.abstractFr || a.abstract || '';
+  const sentences = src.match(/[^.!?]+[.!?]+/g) || [];
+  const points = sentences.slice(0,3).map(s=>s.trim()).filter(s=>s.length>30);
+  if (points.length) {
+    kpLabel.style.display='block';
+    kpWrap.innerHTML = points.map(p=>`<div class="key-point"><div class="kp-dot"></div>${p}</div>`).join('');
+  } else {
+    kpLabel.style.display='none';
+    kpWrap.innerHTML='';
+  }
+
+  // Fav button
+  const isFav = !!state.favorites[a.id];
+  document.getElementById('panel-fav-btn').textContent = isFav ? '♥ Favori' : '♡ Ajouter';
+  document.getElementById('panel-fav-btn').style.color = isFav ? 'var(--amber)' : '';
+  // Open button: show free access status
+  const openBtn = document.getElementById('panel-open-btn');
+  if (a.isOA) {
+    openBtn.textContent = '🔓 Accès libre';
+    openBtn.style.background = 'var(--green-bg)';
+    openBtn.style.borderColor = 'var(--green)';
+    openBtn.style.color = 'var(--green)';
+  } else {
+    openBtn.textContent = 'Ouvrir →';
+    openBtn.style.background = '';
+    openBtn.style.borderColor = '';
+    openBtn.style.color = '';
+  }
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('article-panel').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('article-panel').classList.remove('open');
+}
+
+async function translatePanel() {
+  const a = state.currentArticle;
+  if (!a) return;
+  showToast('Traduction en cours…');
+  try {
+    const [titleFr, abstractFr] = await Promise.all([
+      translate(a.title), translate(a.abstract || '')
+    ]);
+    a.titleFr    = titleFr;
+    a.abstractFr = abstractFr;
+    const cache  = loadTransCache();
+    cache[a.id]  = { titleFr, abstractFr, savedAt: Date.now() };
+    saveTransCache(cache);
+    state.panelLang = 'fr';
+    openPanel(a.id);
+    updateCardInFeed(a);
+  } catch(e) {
+    showToast('Traduction indisponible');
+  }
+}
+
+function setLang(lang) {
+  const a = state.currentArticle;
+  if (!a) return;
+  if (lang === 'fr' && !a.titleFr) { translatePanel(); return; }
+  state.panelLang = lang;
+  document.getElementById('lang-en').classList.toggle('active', lang==='en');
+  document.getElementById('lang-fr').classList.toggle('active', lang==='fr');
+  document.getElementById('panel-title').textContent    = lang==='fr' ? (a.titleFr||a.title) : a.title;
+  document.getElementById('panel-abstract').textContent = lang==='fr' ? (a.abstractFr||a.abstract) : a.abstract;
+  // Key points
+  const src = lang==='fr' ? (a.abstractFr||a.abstract||'') : (a.abstract||'');
+  const sentences = src.match(/[^.!?]+[.!?]+/g)||[];
+  const points = sentences.slice(0,3).map(s=>s.trim()).filter(s=>s.length>30);
+  const kpWrap = document.getElementById('panel-keypoints');
+  const kpLabel= document.getElementById('kp-label');
+  if (points.length) {
+    kpLabel.style.display='block';
+    kpWrap.innerHTML = points.map(p=>`<div class="key-point"><div class="kp-dot"></div>${p}</div>`).join('');
+  }
+}
+
+function openArticle() {
+  const a = state.currentArticle;
+  if (!a) return;
+  window.open(a.freeUrl || a.url, '_blank');
+}
+
+function openBestUrl(id) {
+  const a = state.articles.find(x=>x.id===id);
+  if (!a) return;
+  window.open(a.freeUrl || a.url, '_blank');
+}
+
+function shareArticle() {
+  const a = state.currentArticle;
+  if (!a) return;
+  if (navigator.share) {
+    navigator.share({ title: a.titleFr||a.title, url: a.url });
+  } else {
+    navigator.clipboard.writeText(a.url).then(()=>showToast('Lien copié !'));
+  }
+}
+
+// ── FAVORITES ──
+function toggleFav(id) {
+  if (state.favorites[id]) {
+    delete state.favorites[id];
+    document.getElementById('card-'+id)?.classList.remove('favorited');
+    const btn = document.getElementById('fav-btn-'+id);
+    if (btn) btn.textContent='♡', btn.classList.remove('on');
+    showToast('Retiré des favoris');
+  } else {
+    const a = state.articles.find(x=>x.id===id);
+    if (!a) return;
+    state.favorites[id] = { ...a, savedAt: Date.now() };
+    document.getElementById('card-'+id)?.classList.add('favorited');
+    const btn = document.getElementById('fav-btn-'+id);
+    if (btn) btn.textContent='♥', btn.classList.add('on');
+    showToast('Ajouté aux favoris !');
+  }
+  localStorage.setItem('ss_favorites', JSON.stringify(state.favorites));
+  updateFavCount();
+}
+
+function toggleFavPanel() {
+  const a = state.currentArticle;
+  if (!a) return;
+  toggleFav(a.id);
+  const isFav = !!state.favorites[a.id];
+  document.getElementById('panel-fav-btn').textContent = isFav ? '♥ Favori' : '♡ Ajouter';
+  document.getElementById('panel-fav-btn').style.color = isFav ? 'var(--amber)' : '';
+}
+
+function clearOldFavs(manual) {
+  if (state.expiryDays === 0) { if(manual) showToast('Expiration désactivée'); return; }
+  const cutoff = Date.now() - state.expiryDays * 86400000;
+  let removed = 0;
+  Object.keys(state.favorites).forEach(id => {
+    if (state.favorites[id].savedAt < cutoff) { delete state.favorites[id]; removed++; }
+  });
+  if (removed) {
+    localStorage.setItem('ss_favorites', JSON.stringify(state.favorites));
+    if (manual) showToast(`${removed} favori(s) supprimé(s)`);
+  } else if (manual) {
+    showToast('Aucun favori expiré');
+  }
+  updateFavCount();
+}
+
+function updateFavCount() {
+  const n = Object.keys(state.favorites).length;
+  const label = document.getElementById('fav-count-label');
+  if (label) label.textContent = `${n} favori(s) stocké(s)`;
+}
+
+function renderFavs() {
+  const wrap = document.getElementById('fav-feed');
+  const favs = Object.values(state.favorites).sort((a,b)=>b.savedAt-a.savedAt);
+  document.getElementById('fav-sub').textContent = `${favs.length} article${favs.length!==1?'s':''} sauvegardé${favs.length!==1?'s':''}`;
+  if (!favs.length) {
+    wrap.innerHTML = `<div class="empty-state"><div class="empty-icon">♡</div><div class="empty-title">Aucun favori</div><div class="empty-sub">Appuyez sur ♡ sur un article pour le sauvegarder</div></div>`;
+    return;
+  }
+  wrap.innerHTML = favs.map((a,i) => cardHTML(a,i)).join('');
+}
+
+// ── ALERTS ──
+function buildAlerts() {
+  const list = document.getElementById('alerts-list');
+  list.innerHTML = TOPICS.filter(t=>t.id!=='all').map(t => {
+    const on = state.alertsEnabled[t.id] !== false;
+    return `<div class="alert-item">
+      <div><div class="alert-name">${t.label}</div><div class="alert-freq">Nouveaux articles à chaque ouverture</div></div>
+      <div class="alert-toggle ${on?'on':''}" id="alert-${t.id}" onclick="toggleAlert('${t.id}')"></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleAlert(id) {
+  state.alertsEnabled[id] = !state.alertsEnabled[id];
+  document.getElementById('alert-'+id).classList.toggle('on', state.alertsEnabled[id]);
+  localStorage.setItem('ss_alerts', JSON.stringify(state.alertsEnabled));
+  showToast(state.alertsEnabled[id] ? 'Alerte activée' : 'Alerte désactivée');
+}
+
+// ── TAB NAVIGATION ──
+function switchTab(tab) {
+  ['feed','favs','alerts','settings'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab?'block':'none';
+    document.getElementById('tab-btn-'+t).classList.toggle('active', t===tab);
+  });
+  if (tab==='favs') renderFavs();
+  if (tab==='settings') updateFavCount();
+  window.scrollTo(0,0);
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+// ── START ──
+init();
+</script>
+</body>
+</html>
